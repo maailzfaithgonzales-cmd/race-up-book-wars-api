@@ -40,6 +40,10 @@ const searchRule = query('q').optional()
   .isLength({ max: 100 })
   .withMessage('q must be at most 100 characters long');
 
+  // ?include=questions loads the set's questions in the same answer.
+const includeRule = query('include').optional()
+  .isIn(['questions']).withMessage('include must be: questions');
+
 const createRules = [text('title', 3, 150, true), ...fields(true)];
 const updateRules = [idParam, text('title', 3, 150, false), ...fields(false)];
 const listRules = [
@@ -47,5 +51,6 @@ const listRules = [
   ...sortRules(['set_id', 'title', 'subject', 'grade_level']),
   searchRule,
 ];
+const readRules = [idParam, includeRule];
 
-module.exports = { idParam, createRules, updateRules, listRules };
+module.exports = { idParam, createRules, updateRules, listRules, readRules };

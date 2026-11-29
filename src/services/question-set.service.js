@@ -1,6 +1,7 @@
 
 const questionSetRepository = require('../repositories/question-set.repository');
 const { notFound, forbidden } = require('../errors/app-error');
+const questionRepository = require('../repositories/question.repository');
 
 async function findOrFail(id) {
   const questionSet = await questionSetRepository.findById(id);
@@ -51,6 +52,12 @@ async function remove(id, user) {
   await questionSetRepository.remove(questionSet);
 }
 
+async function getWithQuestions(id, user) {
+  const questionSet = await get(id, user);
+  const questions = await questionRepository.findAllBySet(id);
+  return { questionSet, questions };
+}
+
 module.exports = {
   findOrFail,
   list,
@@ -58,4 +65,5 @@ module.exports = {
   create,
   update,
   remove,
+  getWithQuestions,
 };

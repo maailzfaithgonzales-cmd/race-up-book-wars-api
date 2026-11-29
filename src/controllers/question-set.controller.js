@@ -20,10 +20,26 @@ async function list(req, res) {
   res.status(200).json(envelope(rows.map(toJson), count, query));
 }
 
+function questionToJson(question) {
+  return {
+    id: question.question_id,
+    text: question.text,
+    type: question.type,
+    choices: question.choices,
+    time_limit_sec: question.time_limit_sec,
+    difficulty: question.difficulty,
+  };
+}
+
 async function get(req, res) {
   const { id } = matchedData(req, { locations: ['params'] });
+  const { include } = matchedData(req, { locations: ['query'] });
+  if (include === 'questions') {
+    const { questionSet, questions } = await questionSetService.getWithQuestions(id, req.user);
+    return res.status(200).json({ ...toJson(questionSet), questions: questions.map(questionToJson) });
+  }
   const questionSet = await questionSetService.get(id, req.user);
-  res.status(200).json(toJson(questionSet));
+  return res.status(200).json(toJson(questionSet));
 }
 
 async function create(req, res) {
