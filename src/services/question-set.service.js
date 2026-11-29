@@ -1,6 +1,7 @@
 
 const questionSetRepository = require('../repositories/question-set.repository');
 const { notFound, forbidden } = require('../errors/app-error');
+const questionRepository = require('../repositories/question.repository');
 
 async function findOrFail(id) {
   const questionSet = await questionSetRepository.findById(id);
@@ -19,10 +20,9 @@ function isOwner(questionSet, user) {
   return questionSet.host_id === user.user_id || user.role === 'ADMIN';
 }
 
-function list(user) {
-  return user.role === 'ADMIN'
-    ? questionSetRepository.findAll()
-    : questionSetRepository.findAllByHost(user.user_id);
+function list(user, query) {
+  const hostId = user.role === 'ADMIN' ? null : user.user_id;
+  return questionSetRepository.findAndCountAll({ ...query, hostId });
 }
 
 async function get(id, user) {
@@ -52,6 +52,19 @@ async function remove(id, user) {
   await questionSetRepository.remove(questionSet);
 }
 
+async function getWithQuestions(id, user) {
+  const questionSet = await get(id, user);
+  const questions = await questionRepository.findAllBySet(id);
+  return { questionSet, questions };
+}
+
+async function setCover(id, filename, user) {
+  const questionSet = await get(id, user);        // 404 or 403 first
+  const oldFile = questionSet.cover_file;
+  await questionSetRepository.update(questionSet, { cover_file: filename });
+  return { questionSet, oldFile };
+}
+
 module.exports = {
   findOrFail,
   list,
@@ -59,4 +72,6 @@ module.exports = {
   create,
   update,
   remove,
+  getWithQuestions,
+  setCover,
 };

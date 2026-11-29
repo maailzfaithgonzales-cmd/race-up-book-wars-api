@@ -10,17 +10,22 @@ module.exports = (sequelize, DataTypes) =>
       allowNull: false
     },
     title: {
-      type: DataTypes.STRING(100),
+      type: DataTypes.STRING(150),
       allowNull: false
     },
     description: {
       type: DataTypes.TEXT
     },
     subject: {
-      type: DataTypes.STRING(50)
+      type: DataTypes.STRING(100),
+      allowNull: false
     },
     grade_level: {
-      type: DataTypes.STRING(20)
+      type: DataTypes.STRING(50),
+      allowNull: false
+    },
+    cover_file: {
+      type: DataTypes.STRING(100)
     },
   }, {
     tableName: 'question_sets',
