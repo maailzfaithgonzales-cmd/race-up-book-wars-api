@@ -19,10 +19,9 @@ function isOwner(questionSet, user) {
   return questionSet.host_id === user.user_id || user.role === 'ADMIN';
 }
 
-function list(user) {
-  return user.role === 'ADMIN'
-    ? questionSetRepository.findAll()
-    : questionSetRepository.findAllByHost(user.user_id);
+function list(user, query) {
+  const hostId = user.role === 'ADMIN' ? null : user.user_id;
+  return questionSetRepository.findAndCountAll({ ...query, hostId });
 }
 
 async function get(id, user) {

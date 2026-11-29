@@ -1,6 +1,7 @@
 
 const { matchedData } = require('express-validator');
 const questionSetService = require('../services/question-set.service');
+const { envelope } = require('../utils/paginate');
 
 function toJson(questionSet) {
   return {
@@ -14,8 +15,9 @@ function toJson(questionSet) {
 }
 
 async function list(req, res) {
-  const sets = await questionSetService.list(req.user);
-  res.status(200).json(sets.map(toJson));
+  const query = matchedData(req, { locations: ['query'] });
+  const { rows, count } = await questionSetService.list(req.user, query);
+  res.status(200).json(envelope(rows.map(toJson), count, query));
 }
 
 async function get(req, res) {

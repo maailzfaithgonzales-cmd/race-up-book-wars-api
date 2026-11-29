@@ -1,4 +1,5 @@
-const { body, param } = require('express-validator');
+const { body, param, query } = require('express-validator');
+const { pageRules, sortRules } = require('./list.validator');
 
 // Limits come from the data dictionary: title 150, subject 100, grade_level 50.
 const text = (field, min, max, required) => {
@@ -32,7 +33,19 @@ const fields = (required) => [
   text('grade_level', 1, 50, required),
 ];
 
+// ?q= searches the title and the subject.
+const searchRule = query('q').optional()
+  .isString().withMessage('q must be text').bail()
+  .trim()
+  .isLength({ max: 100 })
+  .withMessage('q must be at most 100 characters long');
+
 const createRules = [text('title', 3, 150, true), ...fields(true)];
 const updateRules = [idParam, text('title', 3, 150, false), ...fields(false)];
+const listRules = [
+  ...pageRules,
+  ...sortRules(['set_id', 'title', 'subject', 'grade_level']),
+  searchRule,
+];
 
-module.exports = { idParam, createRules, updateRules };
+module.exports = { idParam, createRules, updateRules, listRules };
