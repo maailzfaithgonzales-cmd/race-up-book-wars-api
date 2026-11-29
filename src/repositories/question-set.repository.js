@@ -36,8 +36,8 @@ function findAndCountAll({ hostId, q, sort = 'set_id', order = 'asc', page, limi
   });
 }
 
-function findById(id) {
-  return QuestionSet.findByPk(id);
+function findById(id, options = {}) {
+  return QuestionSet.findByPk(id, options);
 }
 
 function create(data) {
