@@ -58,6 +58,13 @@ async function getWithQuestions(id, user) {
   return { questionSet, questions };
 }
 
+async function setCover(id, filename, user) {
+  const questionSet = await get(id, user);        // 404 or 403 first
+  const oldFile = questionSet.cover_file;
+  await questionSetRepository.update(questionSet, { cover_file: filename });
+  return { questionSet, oldFile };
+}
+
 module.exports = {
   findOrFail,
   list,
@@ -66,4 +73,5 @@ module.exports = {
   update,
   remove,
   getWithQuestions,
+  setCover,
 };
