@@ -18,7 +18,6 @@ router.get('/:id', rules.readRules, validate, controller.get);
 router.patch('/:id', rules.updateRules, validate, controller.update);
 router.delete('/:id', rules.idParam, validate, controller.remove);
 
-
 router.put('/:id/cover', rules.idParam, validate, uploadCover, controller.uploadCover);
 router.get('/:id/questions', questionRules.listRules, validate, questionController.list);
 router.post('/:id/questions', questionRules.createRules, validate, questionController.create);
