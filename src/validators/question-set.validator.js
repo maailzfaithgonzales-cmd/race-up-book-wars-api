@@ -1,16 +1,16 @@
-
 const { body, param } = require('express-validator');
 
-const title = (required) => {
+// Limits come from the data dictionary: title 150, subject 100, grade_level 50.
+const text = (field, min, max, required) => {
   const start = required
-    ? body('title').exists().withMessage('title is required').bail()
-    : body('title').optional();
+    ? body(field).exists().withMessage(`${field} is required`).bail()
+    : body(field).optional();
 
   return start
-    .isString().withMessage('title must be text').bail()
+    .isString().withMessage(`${field} must be text`).bail()
     .trim()
-    .isLength({ min: 3, max: 100 })
-    .withMessage('title must be 3 to 100 characters long');
+    .isLength({ min, max })
+    .withMessage(`${field} must be ${min} to ${max} characters long`);
 };
 
 const optionalText = (field, max) =>
@@ -26,13 +26,13 @@ const idParam = param('id')
   .bail()
   .toInt();
 
-const fields = () => [
+const fields = (required) => [
   optionalText('description', 1000),
-  optionalText('subject', 50),
-  optionalText('grade_level', 20),
+  text('subject', 1, 100, required),
+  text('grade_level', 1, 50, required),
 ];
 
-const createRules = [title(true), ...fields()];
-const updateRules = [idParam, title(false), ...fields()];
+const createRules = [text('title', 3, 150, true), ...fields(true)];
+const updateRules = [idParam, text('title', 3, 150, false), ...fields(false)];
 
 module.exports = { idParam, createRules, updateRules };
