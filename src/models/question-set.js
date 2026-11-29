@@ -24,6 +24,9 @@ module.exports = (sequelize, DataTypes) =>
       type: DataTypes.STRING(50),
       allowNull: false
     },
+    cover_file: {
+      type: DataTypes.STRING(100)
+    },
   }, {
     tableName: 'question_sets',
     timestamps: false,
