@@ -62,22 +62,24 @@ Receive Step 154 batch inputs, approve the M3 gameplay design, and begin impleme
 - node -e "require('./src/app')" (App loaded OK)
 
 ### Current state
-- Branch: feature/gameplay
+- Branch: feature/gameplay, pushed to origin
+- Commit: 8d90138 "feat: add M3 gameplay - answer questions, leaderboard, current question"
 - M3 implementation complete: migration, models, repositories, services, validators, controllers, routes all in place
-- App loads without errors
-- Not yet committed
-- Not yet tested with actual HTTP requests
+- App loads without errors; npm run check: lines A-I all pass (including F /results with Hub key)
+- Lines K, L, M, N, O fail as expected (later milestones M4-M6)
+- Not yet merged to main; PR not yet created
 
 ### Next steps
-1. Commit all changes with typed commit message
-2. Run npm run check to verify existing lines still pass
-3. Test gameplay endpoints manually
-4. Create PR and merge to main
+1. Create PR from feature/gameplay to main
+2. Run npm run check on the PR branch, confirm lines A-I stay green
+3. Student approves and merges the PR
+4. Test gameplay endpoints manually after merge
 
 ### Notes for the next session
 - Status machine: WAITING → PLAYING → ENDED (host moves one step at a time via PATCH /sessions/:code)
 - Shelf position = score; time_limit_sec = overall game timer
-- Constraint names confirmed: uq_one_seat, uq_player_nickname, uq_one_answer_per_player_question
-- answers table now has UNIQUE (player_id, question_id) constraint named uq_one_answer_per_player_question
-- Constraint map keys use actual DB constraint names
-- Leaderboard tie ranks: 1, 1, 3 (same as results.service.rankPlayers)
+- Constraint names: uq_one_seat, uq_player_nickname, uq_one_answer_per_player_question
+- answers table has UNIQUE (player_id, question_id) = uq_one_answer_per_player_question
+- Completed rule: (answers count = questions count) OR s.ended_at IS NOT NULL
+- Two win conditions: (1) all questions correct before timer, (2) highest shelf_position when timer expires
+- Scoring: 1 shelf = 1 point (correct = +1 shelf_position, wrong = +0)
