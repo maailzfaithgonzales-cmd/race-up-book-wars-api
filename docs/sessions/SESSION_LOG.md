@@ -83,3 +83,37 @@ Receive Step 154 batch inputs, approve the M3 gameplay design, and begin impleme
 - Completed rule: (answers count = questions count) OR s.ended_at IS NOT NULL
 - Two win conditions: (1) all questions correct before timer, (2) highest shelf_position when timer expires
 - Scoring: 1 shelf = 1 point (correct = +1 shelf_position, wrong = +0)
+
+## Session 2026-11-30 23:30 - Read Guideline2.md, confirmed R17 compliance
+
+### Goal
+Read the attached Guideline2.md, confirm no AI watermarks in committed code, and verify R17 compliance.
+
+### Done
+- Read OPENCODE_CS313_Weeks11-18_Guideline2.md
+- Identified new rule R17: No AI watermarks or signatures anywhere (commit messages, PR descriptions, code comments, file headers, README, docs/, CHANGELOG, OpenAPI text, test names, Test Report)
+- Checked all committed src/ files for AI watermarks — none found (grep matches were false positives: field names like `generated_at`, error codes like `VALIDATION_FAILED`)
+- Checked README.md and docs/ for AI watermarks — none found
+- Confirmed commit messages are plain text in `type: message` format (no AI trailers)
+- Confirmed the only AI disclosure is the pre-existing `AI tools used:` lines in docs/development-journey.md (student-written, per R9/R17 this is the required disclosure and not a watermark)
+
+### Files changed
+- docs/sessions/SESSION_LOG.md - updated (this entry)
+
+### Decisions and reasons
+- None — verification only
+
+### Commands run
+- git log -1 --format=%B (commit messages clean)
+- grep for OpenCode/Claude/AI/Co-authored in src/ and *.md (no violations)
+
+### Current state
+- Branch: feature/gameplay, pushed to origin (commits 8d90138, 26920aa)
+- M3 implementation complete; lines A-I pass on npm run check
+- PR not yet created; not yet merged to main
+
+### Next steps
+1. Create PR from feature/gameplay to main
+2. Run npm run check on the PR branch, confirm lines A-I stay green
+3. Student approves and merges the PR
+4. Test gameplay endpoints manually after merge
