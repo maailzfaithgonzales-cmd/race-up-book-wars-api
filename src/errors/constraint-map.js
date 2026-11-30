@@ -1,5 +1,10 @@
 
 module.exports = {
+  uq_one_answer_per_player_question: {
+    status: 409,
+    code: 'ALREADY_ANSWERED',
+    message: 'You have already answered this question.',
+  },
   uq_player_nickname: {
     status: 409,
     code: 'NICKNAME_TAKEN',

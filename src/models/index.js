@@ -20,6 +20,8 @@ const sequelize = new Sequelize(
 
 const User = require('./user')(sequelize, DataTypes);
 const QuestionSet = require('./question-set')(sequelize, DataTypes);
+const Answer = require('./answer')(sequelize, DataTypes);
+const PlayerQuestionProgress = require('./player-question-progress')(sequelize, DataTypes);
 
 User.hasMany(QuestionSet, { foreignKey: 'host_id' });
 QuestionSet.belongsTo(User, { foreignKey: 'host_id', as: 'host' });
@@ -44,6 +46,8 @@ module.exports = {
   User,
   QuestionSet,
   Question,
+  Answer,
+  PlayerQuestionProgress,
   GameSession,
   Player,
 };

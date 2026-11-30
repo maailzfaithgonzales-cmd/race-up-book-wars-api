@@ -110,6 +110,9 @@ Base URL: `http://localhost:3001/api/v1`
 | PATCH | /sessions/{code} | Update the session status (start or end the game) | HOST or ADMIN | 200 |
 | POST | /sessions/{code}/players | Join a session or rejoin an existing seat | Any identified user | 201 (new player), 200 (rejoin) |
 | GET | /sessions/{code}/players | Retrieve the players in a session | No role restriction | 200 |
+| GET | /sessions/{code}/question | Get the current question and choices (no is_correct) | Seated player | 200 |
+| POST | /sessions/{code}/answers | Submit an answer to the current question | Seated player | 200 |
+| GET | /sessions/{code}/leaderboard | Ranked scores for this session | Anyone | 200 |
 | GET |	/question-sets | HOST or ADMIN	| 200 |
 | POST | /question-sets	| HOST or ADMIN	| 201 |
 | GET | /question-sets/{id}	| HOST or ADMIN, subject to ownership	| 200 |
@@ -119,9 +122,20 @@ Base URL: `http://localhost:3001/api/v1`
 ## What "completed" means in my game
 
 A player is "completed" when they have answered every question in the game's
-question set. The results query counts the player's rows in `answers` and compares
-the count with the number of questions in the session's question set. A player who
-left early has fewer answers, so `completed` is false.
+question set, OR when the game has ended (the overall timer ran out). The results
+query counts the player's rows in `answers` and compares the count with the number
+of questions in the session's question set; if the game is ENDED, every seated
+player counts as completed. A player who left early has fewer answers and an
+un-ended game, so `completed` is false.
+
+There are two ways to win:
+1. Answer every question correctly before the overall timer (`time_limit_sec`)
+   runs out.
+2. When the overall timer expires, the player on the highest shelf
+   (`shelf_position`) is rank 1.
+
+Scoring: 1 shelf = 1 point. Each correct answer adds 1 to `shelf_position`.
+Wrong answers add 0. The player with the highest shelf_position at game end wins.
 
 ## Tables
 
