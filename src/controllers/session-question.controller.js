@@ -5,13 +5,13 @@ const playerRepository = require('../repositories/player.repository');
 const questionRepository = require('../repositories/question.repository');
 const { conflict, notFound } = require('../errors/app-error');
 
-function toJson(question, seat) {
+function toJson(question, session) {
   return {
     question_id: question.question_id,
     text: question.text,
     choices: question.choices,
     // is_correct is never sent to the client.
-    position: seat.session.current_position,
+    position: session.current_position,
     time_limit_sec: question.time_limit_sec,
   };
 }
@@ -41,7 +41,7 @@ async function getCurrentQuestion(req, res) {
     throw notFound('NO_CURRENT_QUESTION', 'This game has no current question.');
   }
 
-  res.status(200).json(toJson(question, seat));
+    res.status(200).json(toJson(question, session));
 }
 
 module.exports = { getCurrentQuestion };

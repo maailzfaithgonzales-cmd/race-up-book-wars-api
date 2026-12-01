@@ -31,7 +31,7 @@ async function list(req, res) {
   const { limit } = matchedData(req, { locations: ['query'] });
 
   const session = await sessionService.findOrFail(code);
-  const allPlayers = await playerRepository.findAllBySession(session.session_id);
+  const allPlayers = (await playerRepository.findAllBySession(session.session_id)).map(p => p.toJSON());
 
   const ranked = rankPlayers(allPlayers);
   const limited = limit ? ranked.slice(0, Number(limit)) : ranked;

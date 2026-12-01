@@ -48,5 +48,6 @@ module.exports = {
   countBySession,
   findRunningSeatElsewhere,
   create,
+  incrementScore,
   findAllBySession,
 };

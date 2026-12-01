@@ -59,6 +59,7 @@ module.exports = {
   findAndCountBySet,
   findAllBySet,
   findInSet,
+  findByPositionInSet,
   create,
   update,
   remove,

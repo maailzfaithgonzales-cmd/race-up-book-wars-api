@@ -6,7 +6,7 @@ const playerRepository = require('../repositories/player.repository');
 const answerRepository = require('../repositories/answer.repository');
 const questionRepository = require('../repositories/question.repository');
 const progressRepository = require('../repositories/player-question-progress.repository');
-const { conflict, badRequest } = require('../errors/app-error');
+const { conflict, badRequest, AppError } = require('../errors/app-error');
 
 // 1 shelf = 1 point. Correct answer earns 1 point; wrong answer earns 0.
 // elapsedMs is measured by the server but does not change points under this rule.
@@ -29,7 +29,7 @@ async function answer(code, questionId, choiceId, user) {
   // 3. The caller must be seated in this game.
   const seat = await playerRepository.findSeat(session.session_id, user.user_id);
   if (!seat) {
-    throw conflict('NOT_SEATED', 'You are not seated in this game.');
+    throw new AppError(403, 'NOT_SEATED', 'You are not seated in this game.');
   }
 
   // 4. question_id must be the current question.
