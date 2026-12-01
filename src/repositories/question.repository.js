@@ -21,6 +21,16 @@ function findAllBySet(setId) {
   return Question.findAll({ where: { set_id: setId }, order: [['question_id', 'ASC']] });
 }
 
+// The question at this 1-based position within the set, ordered by question_id.
+function findByPositionInSet(setId, position) {
+  return Question.findOne({
+    where: { set_id: setId },
+    order: [['question_id', 'ASC']],
+    offset: position - 1,
+    limit: 1,
+  });
+}
+
 // The question must belong to THAT set, so /question-sets/1/questions/50 cannot
 // reach a question of another set.
 function findInSet(setId, questionId, options = {}) {
@@ -49,6 +59,7 @@ module.exports = {
   findAndCountBySet,
   findAllBySet,
   findInSet,
+  findByPositionInSet,
   create,
   update,
   remove,

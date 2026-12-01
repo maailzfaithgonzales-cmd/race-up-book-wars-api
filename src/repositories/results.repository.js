@@ -37,8 +37,11 @@ async function findFinishedGamePlayers(since) {
            u.school_id,
            p.nickname,
            p.shelf_position AS score,
-           (SELECT COUNT(*) FROM answers a WHERE a.player_id = p.player_id)
-             = (SELECT COUNT(*) FROM questions q WHERE q.set_id = s.set_id) AS completed
+           (
+             (SELECT COUNT(*) FROM answers a WHERE a.player_id = p.player_id)
+               = (SELECT COUNT(*) FROM questions q WHERE q.set_id = s.set_id)
+             OR s.ended_at IS NOT NULL
+           ) AS completed
       FROM game_sessions s
       JOIN players p ON p.session_id = s.session_id
       JOIN users u ON u.user_id = p.user_id

@@ -28,6 +28,14 @@ function create(data) {
   return Player.create(data);
 }
 
+// Add points to the player's shelf_position (the score).
+function incrementScore(playerId, points, options = {}) {
+  return Player.increment({ shelf_position: points }, {
+    where: { player_id: playerId },
+    ...options,
+  });
+}
+
 function findAllBySession(sessionId) {
   return Player.findAll({
     where: { session_id: sessionId },
@@ -40,5 +48,6 @@ module.exports = {
   countBySession,
   findRunningSeatElsewhere,
   create,
+  incrementScore,
   findAllBySession,
 };

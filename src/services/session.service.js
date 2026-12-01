@@ -66,6 +66,8 @@ async function changeStatus(code, status, user) {
 
   if (status === 'PLAYING') {
     changes.started_at = new Date();
+    changes.current_position = 1;
+    changes.question_started_at = new Date();
   }
 
   if (status === 'ENDED') {
