@@ -41,6 +41,16 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 - AI tools used: AI tools used: Claude, as a guide. Gave me code for the migration adding current_position and question_started_at to game_sessions, the answer and player-question-progress models and repositories, the answer service with scoring, the answer validator, the session-question, answer and leaderboard controllers, the new gameplay routes, and updates to constraint-map, results.repository and README. I ran and tested everything myself, and made all the commits.
 
 ## M4 · Automated tests and server preparation
+- Dates worked: Dec 2, 2026 · Time spent: 2 hours
+- Goal: Prepare the API for deployment with CORS, helmet, and DATABASE_URL support; add automated tests with Jest and supertest.
+- What I built: CORS allow-list and helmet middleware in app.js; DATABASE_URL and SSL support in env.js and database.js; start:render script; Jest unit tests for scoring (pointsFor); Jest HTTP tests for gameplay endpoints (question, answers, leaderboard); test database uses <DB_NAME>_test to protect your own data.
+- Evidence: https://github.com/maailzfaithgonzales-cmd/race-up-book-wars-api/pull/[deploy-prep PR] · https://github.com/maailzfaithgonzales-cmd/race-up-book-wars-api/pull/[tests PR] · 3ef3ada, 0617a79, 9cba66d, a4cbe42
+- Problem I hit: Gameplay HTTP tests failed with ALREADY_IN_GAME because each test started a game (PLAYING) and the next test couldn't join as the same player.
+- How I solved it: Added afterEach that ends all PLAYING games so the same user can join a fresh game in the next test.
+- Decision I made and why: Test database uses <DB_NAME>_test so your own data is never touched by automated tests. CORS uses an allow-list only (no wildcard) per the guideline.
+- Changes to my design set: Added start:render, test, and test:coverage scripts; added jest config; CORS and helmet middleware; DATABASE_URL/SSL support.
+- What I would explain to a classmate: The test pyramid means many unit tests (fast, no database) and some HTTP tests (supertest against test database). The test database is rebuilt from scratch every run using migrations and seeders, so tests always start from known data.
+- AI tools used: Claude, as a guide. Gave me code for CORS and helmet middleware in app.js, DATABASE_URL and SSL support in env.js and database.js, the start:render and test scripts with jest config, unit tests for the scoring function, and HTTP tests for gameplay endpoints (question, answers, leaderboard). I ran and tested everything myself, and made all the commits.
 
 ## M5 · API documentation and deployment
 
