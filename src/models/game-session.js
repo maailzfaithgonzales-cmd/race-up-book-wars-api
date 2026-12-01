@@ -25,6 +25,12 @@ module.exports = (sequelize, DataTypes) =>
       allowNull: false,
       defaultValue: 30,
     },
+    current_position: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      defaultValue: 0,
+    },
+    question_started_at: { type: DataTypes.DATE },
   }, {
     tableName: 'game_sessions',
     timestamps: true,

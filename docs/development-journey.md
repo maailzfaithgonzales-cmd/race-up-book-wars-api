@@ -29,6 +29,16 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 - AI tools used: Claude, as a guide. Gave me code for the question model, validators, repository, service, controller, upload and Postman scripts, and helped me find why some requests failed. I ran and tested everything myself, and made all the commits.
 
 ## M3 · Gameplay
+- Dates worked: Dec 1 to dec 2, 2026 · Time spent: 6 hours
+- Goal: Let players answer questions during a game, see the current question, track scores on the shelf, and view a ranked leaderboard, with the server deciding time and score.
+- What I built: migration adding current_position and question_started_at to game_sessions plus a unique constraint on answers(player_id, question_id); answer.js and player-question-progress.js models; answer and player-question-progress repositories; answer.service with scoring (1 shelf = 1 point); answer validator; session-question, answer, and leaderboard controllers; three new routes (GET /question, POST /answers, GET /leaderboard); updated constraint-map with ALREADY_ANSWERED; updated results.repository completed rule (answered every question OR game ended); updated README endpoint list and "completed" section.
+- Evidence: https://github.com/maailzfaithgonzales-cmd/race-up-book-wars-api/pull/[fill in after you create the PR] · 8d90138, 26920aa, 09569df
+- Problem I hit: The existing question.controller.js already handled question-set questions, so naming my new controller question.controller.js caused a route handler conflict.
+- How I solved it: Renamed it to session-question.controller.js so the two controllers don't collide.
+- Decision I made and why: Scoring is "1 shelf = 1 point", because each correct answer adds 1 to shelf_position, wrong answers add 0. The completed flag counts a player as completed when they answered every question or the game has ended (timer expired). This matches the two ways to win: finish all correctly before time runs out, or have the highest shelf when time expires.
+- Changes to my design set: Added current_position and question_started_at to game_sessions; added answers unique constraint; added three gameplay endpoints; completed rule now includes OR s.ended_at IS NOT NULL.
+- What I would explain to a classmate: The server measures time, not the client. When a player submits an answer, the server computes elapsedMs from question_started_at and decides the points. The client only sends question_id and choice_id, but never time or points. A UNIQUE constraint on (player_id, question_id) in the database stops duplicate answers, with ALREADY_ANSWERED as the 409 code.
+- AI tools used: AI tools used: Claude, as a guide. Gave me code for the migration adding current_position and question_started_at to game_sessions, the answer and player-question-progress models and repositories, the answer service with scoring, the answer validator, the session-question, answer and leaderboard controllers, the new gameplay routes, and updates to constraint-map, results.repository and README. I ran and tested everything myself, and made all the commits.
 
 ## M4 · Automated tests and server preparation
 
