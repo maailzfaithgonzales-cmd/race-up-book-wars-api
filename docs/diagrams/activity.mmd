@@ -1,0 +1,24 @@
+flowchart TD
+    Start([Start]) --> CreateSession[Host creates session]
+    CreateSession --> JoinPlayers[Players join]
+    JoinPlayers --> StartGame[Host starts game PLAYING]
+    StartGame --> SetPosition[Set current_position=1, question_started_at=now]
+    
+    SetPosition --> HasQuestions{current_position <= total questions?}
+    
+    HasQuestions --> Yes[Yes]
+    HasQuestions --> No[No]
+    
+    Yes --> GetQuestion[GET /sessions/:code/question]
+    GetQuestion --> Answer[Player answers POST /answers]
+    Answer --> MeasureTime[Server measures elapsed time]
+    MeasureTime --> ComputePoints[Compute points: 1 shelf = 1 point]
+    ComputePoints --> InsertAnswer[INSERT answer, increment shelf_position]
+    InsertAnswer --> Advance[Host advances to next question]
+    Advance --> ResetTimer[current_position++, question_started_at=now]
+    ResetTimer --> HasQuestions
+    
+    No --> EndGame[Host ends game ENDED]
+    EndGame --> SetEnded[Set ended_at=now]
+    SetEnded --> Leaderboard[Compute final leaderboard with ties]
+    Leaderboard --> Finish([Game ends])

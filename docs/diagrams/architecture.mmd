@@ -1,0 +1,39 @@
+flowchart TB
+    subgraph Client["Client"]
+        Browser[Browser]
+        MobileApp[Mobile App]
+    end
+
+    subgraph Render["Render Platform"]
+        WebService["Web Service"]
+        Database[(PostgreSQL)]
+    end
+
+    subgraph API["API Server (Express 5)"]
+        Middleware[Middleware]
+        Routes[Routes]
+        Controllers[Controllers]
+        Services[Services]
+        Repositories[Repositories]
+        Models[Models]
+    end
+
+    Browser --> WebService
+    MobileApp --> WebService
+
+    WebService --> Middleware
+    Middleware --> Routes
+    Routes --> Controllers
+    Controllers --> Services
+    Services --> Repositories
+    Repositories --> Models
+    Models --> Database
+
+    WebService -.-> Database
+
+    style Middleware fill:#FF7700,stroke:#333
+    style Routes fill:#77AA00,stroke:#333
+    style Controllers fill:#0077AA,stroke:#333
+    style Services fill:#AA7700,stroke:#333
+    style Repositories fill:#7700AA,stroke:#333
+    style Models fill:#AA0077,stroke:#333

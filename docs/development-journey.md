@@ -32,7 +32,7 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 - Dates worked: Dec 1 to dec 2, 2026 · Time spent: 6 hours
 - Goal: Let players answer questions during a game, see the current question, track scores on the shelf, and view a ranked leaderboard, with the server deciding time and score.
 - What I built: migration adding current_position and question_started_at to game_sessions plus a unique constraint on answers(player_id, question_id); answer.js and player-question-progress.js models; answer and player-question-progress repositories; answer.service with scoring (1 shelf = 1 point); answer validator; session-question, answer, and leaderboard controllers; three new routes (GET /question, POST /answers, GET /leaderboard); updated constraint-map with ALREADY_ANSWERED; updated results.repository completed rule (answered every question OR game ended); updated README endpoint list and "completed" section.
-- Evidence: https://github.com/maailzfaithgonzales-cmd/race-up-book-wars-api/pull/[fill in after you create the PR] · 8d90138, 26920aa, 09569df
+- Evidence: https://github.com/maailzfaithgonzales-cmd/race-up-book-wars-api/pull/5 · 8d90138, 26920aa, 09569df
 - Problem I hit: The existing question.controller.js already handled question-set questions, so naming my new controller question.controller.js caused a route handler conflict.
 - How I solved it: Renamed it to session-question.controller.js so the two controllers don't collide.
 - Decision I made and why: Scoring is "1 shelf = 1 point", because each correct answer adds 1 to shelf_position, wrong answers add 0. The completed flag counts a player as completed when they answered every question or the game has ended (timer expired). This matches the two ways to win: finish all correctly before time runs out, or have the highest shelf when time expires.
@@ -44,7 +44,7 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 - Dates worked: Dec 2, 2026 · Time spent: 2 hours
 - Goal: Prepare the API for deployment with CORS, helmet, and DATABASE_URL support; add automated tests with Jest and supertest.
 - What I built: CORS allow-list and helmet middleware in app.js; DATABASE_URL and SSL support in env.js and database.js; start:render script; Jest unit tests for scoring (pointsFor); Jest HTTP tests for gameplay endpoints (question, answers, leaderboard); test database uses <DB_NAME>_test to protect your own data.
-- Evidence: https://github.com/maailzfaithgonzales-cmd/race-up-book-wars-api/pull/[deploy-prep PR] · https://github.com/maailzfaithgonzales-cmd/race-up-book-wars-api/pull/[tests PR] · 3ef3ada, 0617a79, 9cba66d, a4cbe42
+- Evidence: https://github.com/maailzfaithgonzales-cmd/race-up-book-wars-api/pull/6 · 3ef3ada, 0617a79, 9cba66d, a4cbe42
 - Problem I hit: Gameplay HTTP tests failed with ALREADY_IN_GAME because each test started a game (PLAYING) and the next test couldn't join as the same player.
 - How I solved it: Added afterEach that ends all PLAYING games so the same user can join a fresh game in the next test.
 - Decision I made and why: Test database uses <DB_NAME>_test so your own data is never touched by automated tests. CORS uses an allow-list only (no wildcard) per the guideline.
@@ -56,7 +56,7 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 - Dates worked: Dec 2, 2026 · Time spent: 3 hours
 - Goal: Add OpenAPI 3 documentation with Swagger UI so the Hub and SE2 can read every endpoint, its parameters, responses, and error codes.
 - What I built: Mounted docs.routes in routes/index.js before currentUser; rewrote src/docs/openapi.yaml with 26 documented operations across Hub Contract, Accounts, Users, Question Sets, Sessions, and Gameplay tags; added schemas for User, GameSession, Player, QuestionSet, Question, Answer, ResultGame, Meta, and Error; activated tests/api/docs.api.test.js (renamed from .later) to test /openapi.json, operation summaries/responses, and /docs/ Swagger UI.
-- Evidence: https://github.com/maailzfaithgonzales-cmd/race-up-book-wars-api/pull/[fill in after PR] · [fill in commit hashes]
+- Evidence: https://github.com/maailzfaithgonzales-cmd/race-up-book-wars-api/pull/7 · 4cdOe08, 59fffad
 - Problem I hit: The YAML parser crashed because example values with colons (like "Race up: Book Wars") were not quoted, causing "nested mappings are not allowed" errors.
 - How I solved it: Wrapped all example strings containing colons in double quotes so the YAML parser treats them as plain strings, not mapping keys.
 - Decision I made and why: Docs routes are mounted before currentUser per the guideline, because Swagger UI mounted after currentUser gives a blank or 404 page. All schemas match the toJson() output shapes — never password_hash, never is_correct leaked to players.
