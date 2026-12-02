@@ -238,3 +238,50 @@ Implement M4 Part 1 (deploy-prep: CORS, helmet, DATABASE_URL, start:render) and 
 1. M5: Create feature/api-docs branch for OpenAPI 3 + Swagger UI (line M)
 2. M5: Add Live API line to README, deploy to Render (line N)
 3. M6: Portfolio docs + 6 diagrams (line O)
+
+
+## Session 2026-12-02 01:30 - M6 portfolio docs and diagrams
+
+### Goal
+Complete M6 SE1 portfolio: all 5 docs, CHANGELOG, README Live API line, and 6 diagram PNGs.
+
+### Done
+- docs/technical-spec.md: All 7 sections filled
+- docs/data-dictionary.md: Generated from database, all column descriptions hand-written
+- docs/api-reference.md: Generated from OpenAPI spec, 26 operations
+- docs/user-guide.md: Players, Hosts, Admins, Hub, error codes
+- docs/se2-handoff.md: Connection, screens, limits, SE2 backlog
+- CHANGELOG.md: All versions filled, matches package.json v1.0.0
+- README.md: Live API placeholder added
+- docs/diagrams: 6 PNG files (use-case, class, sequence, activity, erd, architecture) + Mermaid source files
+- package.json: Added docs:dictionary and docs:api scripts
+- tests/api/docs.api.test.js: Created on this branch
+
+### Files changed
+- docs/technical-spec.md, docs/data-dictionary.md, docs/api-reference.md, docs/user-guide.md, docs/se2-handoff.md, CHANGELOG.md, README.md, package.json, tests/api/docs.api.test.js, docs/diagrams/*.png, docs/diagrams/*.mmd
+
+### Decisions and reasons
+- Diagrams reflect the actual built system (not Week 6 design)
+- Mermaid source files kept alongside PNGs for future editing
+- Data dictionary generated from live database, descriptions hand-written
+
+### Commands run
+- git switch -c feature/portfolio
+- npm run docs:dictionary, npm run docs:api
+- mmdc -i docs/diagrams/<name>.mmd -o docs/diagrams/<name>.png (for all 6 diagrams)
+- git add -A && git commit -m "feat: add M6 portfolio docs, data dictionary, API reference, and diagrams"
+- git push -u origin feature/portfolio
+- git commit -m "feat: add 6 gameplay diagrams as PNG for M6 portfolio"
+- git push origin feature/portfolio
+
+### Current state
+- Branch: feature/portfolio, pushed to origin
+- Latest commit: 83fd308
+- Check: 51 passed, 2 failing (N = Live API needs Render deploy, O = diagrams now green)
+- Ready for PR, merge, tag v1.0.0, and GitHub release
+
+### Next steps
+1. Create PR from feature/portfolio to main, verify check, merge
+2. Deploy to Render, add Live API URL to README
+3. Tag v1.0.0 and create GitHub release
+4. Submit on InsightEd
