@@ -426,7 +426,7 @@ paths:
       tags:
         - Accounts
       summary: Create a PLAYER account
-      description: A role in the body is ignored. Admins promote hosts with PATCH /users/{id}/role.
+      description: A role in the body is ignored. Every new account is a PLAYER.
       requestBody:
         required: true
         content:
@@ -516,7 +516,7 @@ paths:
     get:
       tags:
         - Accounts
-      summary: The account of the token
+      summary: The account of the current token
       security:
         - bearerAuth: []
       responses:
