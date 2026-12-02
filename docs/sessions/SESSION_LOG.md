@@ -235,6 +235,47 @@ Implement M4 Part 1 (deploy-prep: CORS, helmet, DATABASE_URL, start:render) and 
 - Postman: 115 requests, 164 tests, 0 failed (lines I, J green)
 
 ### Next steps
-1. M5: Create feature/api-docs branch for OpenAPI 3 + Swagger UI (line M)
-2. M5: Add Live API line to README, deploy to Render (line N)
+1. M5 Part 1 complete: feature/api-docs pushed to origin — create PR, verify check, merge
+2. M5 Part 2: Add Live API line to README, deploy to Render (line N)
+3. M6: Portfolio docs + 6 diagrams (line O)
+
+## Session 2026-12-02 01:00 - M5 Part 1: OpenAPI 3 docs + Swagger UI
+
+### Goal
+Add OpenAPI 3 documentation with Swagger UI at /docs to make line M green.
+
+### Done
+- src/routes/index.js: Mounted docs.routes before currentUser so Swagger UI works for everyone
+- src/docs/openapi.yaml: Replaced all CHANGE_ME placeholders; documented 26 operations across Hub Contract, Accounts, Users, Question Sets, Sessions, and Gameplay tags; added schemas for User, GameSession, Player, QuestionSet, Question, Answer, ResultGame, Meta, Error; added all error response schemas
+- tests/api/docs.api.test.js: Activated (renamed from .later) — tests /openapi.json, operation summaries/responses (15+), and /docs/ Swagger UI
+- All 26 tests pass across 6 suites; coverage 75.6% lines
+- npm run check: line M fully green (OpenAPI 3 document, 26 operations, Swagger UI at /docs)
+- Lines N, O red as expected (M5 deploy + M6 portfolio)
+
+### Files changed
+- src/routes/index.js - mounted docs routes before currentUser
+- src/docs/openapi.yaml - complete OpenAPI 3 spec with 26 operations, all CHANGE_ME replaced
+- tests/api/docs.api.test.js - activated from .later
+
+### Decisions and reasons
+- Docs routes mounted before currentUser per guideline Section 4 (docs mounted after currentUser gives blank/404 Swagger page)
+- All endpoints documented with summaries, parameters, request bodies, responses, and error codes
+- Schemas match the toJson() output shapes (never password_hash, never is_correct leaked to players)
+
+### Commands run
+- git switch -c feature/api-docs
+- npm test — 26 passed
+- npm run check — line M green, 48 passed / 5 failed (N, O expected for M5-M6)
+- git add -A && git commit -m "feat: add OpenAPI 3 docs and Swagger UI at /docs"
+- git push -u origin feature/api-docs
+
+### Current state
+- Branch: feature/api-docs, pushed to origin
+- Commit: 4cd0e08 "feat: add OpenAPI 3 docs and Swagger UI at /docs"
+- Check: 48 passed, 5 failed (N = Live API line for M5 deploy, O = portfolio docs for M6)
+- All lines A-M are green
+
+### Next steps
+1. Create PR from feature/api-docs to main, verify check, merge
+2. M5 Part 2: Add Live API line to README, deploy to Render (line N)
 3. M6: Portfolio docs + 6 diagrams (line O)
