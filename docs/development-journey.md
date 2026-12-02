@@ -53,6 +53,16 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 - AI tools used: Claude, as a guide. Gave me code for CORS and helmet middleware in app.js, DATABASE_URL and SSL support in env.js and database.js, the start:render and test scripts with jest config, unit tests for the scoring function, and HTTP tests for gameplay endpoints (question, answers, leaderboard). I ran and tested everything myself, and made all the commits.
 
 ## M5 · API documentation and deployment
+- Dates worked: Dec 2, 2026 · Time spent: 3 hours
+- Goal: Add OpenAPI 3 documentation with Swagger UI so the Hub and SE2 can read every endpoint, its parameters, responses, and error codes.
+- What I built: Mounted docs.routes in routes/index.js before currentUser; rewrote src/docs/openapi.yaml with 26 documented operations across Hub Contract, Accounts, Users, Question Sets, Sessions, and Gameplay tags; added schemas for User, GameSession, Player, QuestionSet, Question, Answer, ResultGame, Meta, and Error; activated tests/api/docs.api.test.js (renamed from .later) to test /openapi.json, operation summaries/responses, and /docs/ Swagger UI.
+- Evidence: https://github.com/maailzfaithgonzales-cmd/race-up-book-wars-api/pull/[fill in after PR] · [fill in commit hashes]
+- Problem I hit: The YAML parser crashed because example values with colons (like "Race up: Book Wars") were not quoted, causing "nested mappings are not allowed" errors.
+- How I solved it: Wrapped all example strings containing colons in double quotes so the YAML parser treats them as plain strings, not mapping keys.
+- Decision I made and why: Docs routes are mounted before currentUser per the guideline, because Swagger UI mounted after currentUser gives a blank or 404 page. All schemas match the toJson() output shapes — never password_hash, never is_correct leaked to players.
+- Changes to my design set: Added OpenAPI 3 document with 26 operations; Swagger UI at /api/v1/docs/; /openapi.json endpoint for tools and the Hub.
+- What I would explain to a classmate: OpenAPI 3 is a contract that tells anyone (tools, the Hub, SE2 developers) what every endpoint does, what parameters it takes, and what responses it returns. Swagger UI lets you try every endpoint in the browser with an Authorize button for tokens.
+- AI tools used: Claude, as a guide. Gave me code for mounting docs.routes before currentUser, rewriting src/docs/openapi.yaml with 26 documented operations across Hub Contract, Accounts, Users, Question Sets, Sessions, and Gameplay tags, adding schemas for User, GameSession, Player, QuestionSet, Question, Answer, ResultGame, Meta, and Error, and activating tests/api/docs.api.test.js. Also helped fix YAML quoting errors when example values with colons crashed the parser. I ran and tested everything myself, and made all the commits.
 
 ## M6 · The SE1 portfolio and the release
 
