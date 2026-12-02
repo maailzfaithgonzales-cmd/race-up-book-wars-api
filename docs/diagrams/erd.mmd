@@ -1,0 +1,125 @@
+@startuml
+title Entity Relationship Diagram
+
+entity "users" as users {
+  * user_id: int
+  --
+  school_id: string
+  full_name: string
+  email: string
+  role: string
+  password_hash: string
+  total_exp: int
+  created_at: datetime
+}
+
+entity "question_sets" as question_sets {
+  * set_id: int
+  --
+  host_id: int
+  title: string
+  description: string
+  subject: string
+  grade_level: string
+  cover_file: string
+}
+
+entity "questions" as questions {
+  * question_id: int
+  --
+  set_id: int
+  text: string
+  type: string
+  choices: json
+  correct_index: int
+  time_limit_sec: int
+  difficulty: string
+}
+
+entity "game_sessions" as game_sessions {
+  * session_id: int
+  --
+  host_user_id: int
+  set_id: int
+  status: string
+  join_code: string
+  time_limit_sec: int
+  max_players: int
+  current_position: int
+  started_at: datetime
+  ended_at: datetime
+  question_started_at: datetime
+}
+
+entity "players" as players {
+  * player_id: int
+  --
+  session_id: int
+  user_id: int
+  nickname: string
+  shelf_position: int
+  ranking: int
+  session_output: json
+  joined_at: datetime
+}
+
+entity "answers" as answers {
+  * answer_id: int
+  --
+  player_id: int
+  question_id: int
+  choice_index: int
+  is_correct: boolean
+  answered_at: datetime
+}
+
+entity "player_question_progress" as pqp {
+  * progress_id: int
+  --
+  player_id: int
+  question_id: int
+  status: string
+  attempts: int
+  completed_at: datetime
+}
+
+entity "leaderboard" as leaderboard {
+  * entry_id: int
+  --
+  player_id: int
+  score: int
+  rank_position: int
+  achieved_at: datetime
+}
+
+entity "book_effects" as book_effects {
+  * book_effect_id: int
+  --
+  effect_type: string
+  effect_value: int
+}
+
+entity "exp_transactions" as exp_transactions {
+  * transaction_id: int
+  --
+  user_id: int
+  session_id: int
+  host_user_id: int
+  exp_amount: int
+  awarded_at: datetime
+}
+
+users ||--o{ question_sets : hosts
+users ||--o{ players : has seat
+question_sets ||--o{ questions : contains
+question_sets ||--o{ game_sessions : used in
+game_sessions ||--o{ players : has seats
+players ||--o{ answers : submits
+players ||--o{ player_question_progress : tracks
+players ||--o{ leaderboard : appears in
+players ||--o{ exp_transactions : receives
+questions ||--o{ answers : receives
+questions ||--o{ player_question_progress : tracks
+game_sessions ||--o{ exp_transactions : funds
+
+@enduml

@@ -1,0 +1,42 @@
+@startuml
+autonumber
+
+actor Player
+actor Host
+participant API as "API Server"
+participant DB as "PostgreSQL"
+participant Cache as "JWT Secret"
+
+Player -> API: POST /auth/register (school_id, password)
+API -> DB: INSERT user (role=PLAYER)
+DB --> API: created user
+API --> Player: 201 {user}
+
+Player -> API: POST /auth/login (school_id, password)
+API -> DB: SELECT user WITH password_hash
+API -> Cache: verify bcrypt hash
+API --> Player: 200 {token}
+
+Player -> API: POST /sessions/:code/players (nickname)
+API -> DB: CHECK seat exists for user_id in session
+API -> DB: INSERT player OR return existing seat
+API --> Player: 201/200 {player, rejoined}
+
+Host -> API: PATCH /sessions/:code (status=PLAYING)
+API -> DB: UPDATE session status, started_at, current_position=1, question_started_at=now
+API --> Host: 200 {session}
+
+Player -> API: GET /sessions/:code/question
+API -> DB: SELECT question at current_position
+API --> Player: 200 {question, choices}
+
+Player -> API: POST /sessions/:code/answers (question_id, choice_id)
+API -> DB: CHECK game is PLAYING, caller seated, question is current
+API -> DB: INSERT answer, increment shelf_position, update progress
+API --> Player: 200 {points_earned, score}
+
+Host -> API: PATCH /sessions/:code (status=ENDED)
+API -> DB: UPDATE session status, ended_at
+API --> Host: 200 {session}
+
+@enduml

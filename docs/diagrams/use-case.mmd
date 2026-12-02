@@ -1,0 +1,29 @@
+@startuml
+left to right direction
+actor Player
+actor Host
+actor Admin
+actor "Library Game Hub" as Hub
+
+rectangle "Race up: Book Wars API" {
+  Player --> (Register account)
+  Player --> (Log in)
+  Player --> (Join game with code)
+  Player --> (Rejoin existing seat)
+  Player --> (Answer current question)
+  Player --> (View leaderboard)
+  
+  Host --> (Create question set)
+  Host --> (Add questions to set)
+  Host --> (Upload cover image)
+  Host --> (Create game session)
+  Host --> (Start game)
+  Host --> (End game)
+  
+  Admin --> (List all accounts)
+  Admin --> (Change account role)
+  
+  Hub --> (Read finished games via /results with X-Hub-Key)
+}
+
+@enduml

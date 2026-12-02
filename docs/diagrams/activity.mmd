@@ -1,0 +1,25 @@
+@startuml
+title Playing a Game - Activity Diagram
+
+start
+: Host creates session (POST /sessions);
+: Players join (POST /sessions/:code/players);
+: Host starts game (PATCH /sessions/:code, status=PLAYING);
+: Game sets current_position=1, question_started_at=now;
+
+while (current_position <= total questions) is yes
+  : GET /sessions/:code/question;
+  : Player answers (POST /sessions/:code/answers);
+  : Server measures elapsed time;
+  : Server computes points (1 shelf = 1 point);
+  : INSERT answer, increment shelf_position;
+  : Host advances to next question;
+  : current_position++, question_started_at=now;
+endwhile
+
+: Host ends game (PATCH /sessions/:code, status=ENDED);
+: Game sets ended_at=now;
+: Compute final leaderboard (rank with ties);
+: Game ends;
+
+@enduml

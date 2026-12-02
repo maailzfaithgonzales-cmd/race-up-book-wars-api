@@ -1,0 +1,53 @@
+@startuml
+title System Architecture
+
+package "Client" {
+  rectangle Browser
+  rectangle MobileApp
+}
+
+package "Render Platform" {
+  rectangle "Web Service" as web_service
+  rectangle "PostgreSQL" as database
+}
+
+package "API Server (Express 5)" {
+  rectangle "Middleware" as middleware << (M, #FF7700) >>
+  rectangle "Routes" as routes << (R, #77AA00) >>
+  rectangle "Controllers" as controllers << (C, #0077AA) >>
+  rectangle "Services" as services << (S, #AA7700) >>
+  rectangle "Repositories" as repositories << (R, #7700AA) >>
+  rectangle "Models" as models << (M, #AA0077) >>
+}
+
+Browser --> web_service : HTTP/JSON
+MobileApp --> web_service : HTTP/JSON
+
+web_service --> middleware : CORS, helmet, morgan, JSON
+middleware --> routes : URL matching
+routes --> controllers : guard, validate, call
+controllers --> services : business rules
+services --> repositories : Sequelize queries
+repositories --> models : table definitions
+models --> database : SQL queries
+
+web_service --> database : Sequelize connection pool
+
+note right of middleware
+  CORS allow-list from
+  CORS_ORIGINS env var
+end note
+
+note right of routes
+  Hub endpoints before
+  currentUser middleware
+end note
+
+note right of services
+  Server decides time
+  and score. Client only
+  sends question_id and
+  choice_id.
+end note
+
+@enduml
