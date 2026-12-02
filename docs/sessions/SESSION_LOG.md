@@ -176,3 +176,65 @@ Read the attached Guideline2.md, confirm no AI watermarks in committed code, and
 2. Run npm run check on the PR branch, confirm lines A-I stay green
 3. Student approves and merges the PR
 4. Test gameplay endpoints manually after merge
+
+
+## Session 2026-12-02 00:30 - M4 complete: deploy-prep and tests
+
+### Goal
+Implement M4 Part 1 (deploy-prep: CORS, helmet, DATABASE_URL, start:render) and M4 Part 2 (tests: Jest unit + HTTP tests with jest.mock).
+
+### Done
+- src/app.js: Added CORS (allow-list from CORS_ORIGINS), helmet security headers, trust proxy
+- src/config/env.js: DATABASE_URL support, test database name (<DB_NAME>_test), corsOrigins array, dbSsl flag
+- src/config/database.js: DATABASE_URL + SSL support via makeSettings() factory
+- package.json: Added start:render script, test/test:coverage scripts, jest config
+- .env.example: Added optional DATABASE_URL and DB_SSL
+- tests/setup/helpers.js: Fixed DEMO_PASSWORD to 'RaceUp-demo-2026'
+- tests/unit/answer.service.test.js: Unit tests for pointsFor scoring (correct=1, wrong=0, edge cases)
+- tests/unit/answer.service.mock.test.js: jest.mock unit test with mocked repositories (answer refused when not seated, correct answer increments score, wrong answer earns 0)
+- tests/api/gameplay.api.test.js: HTTP tests for question/answers/leaderboard endpoints (200, 403, 409 cases)
+- All 23 tests pass across 5 suites; coverage 74.11% lines (above 60% requirement)
+- npm run check: lines A-K all green (including K: jest.mock + supertest, 15+ tests, 60%+ coverage)
+- Lines L, M, N, O red as expected (M5-M6 milestones)
+
+### Files changed
+- src/app.js - added CORS, helmet, trust proxy
+- src/config/env.js - DATABASE_URL, test DB, corsOrigins, ssl support
+- src/config/database.js - DATABASE_URL, SSL via makeSettings()
+- package.json - start:render, test, test:coverage scripts, jest config
+- .env.example - optional DATABASE_URL, DB_SSL
+- tests/setup/helpers.js - fixed DEMO_PASSWORD
+- tests/unit/answer.service.test.js - created
+- tests/unit/answer.service.mock.test.js - created
+- tests/api/gameplay.api.test.js - created
+- docs/sessions/SESSION_LOG.md - updated
+
+### Decisions and reasons
+- CORS allow-list only (no wildcard) per guideline Section 4
+- Test database uses <DB_NAME>_test to protect student's own data
+- DATABASE_URL support for Render deployment
+- afterEach in gameplay test ends all PLAYING games so same user can join new games
+
+### Commands run
+- git switch main && git pull
+- git switch -c feature/deploy-prep
+- git switch main && git merge feature/gameplay
+- git switch main && git merge feature/deploy-prep
+- git push origin main
+- git switch feature/tests && git rebase main
+- npm test (npx jest --runInBand) — 23 passed
+- npm test:coverage — 74.11% lines
+- npm run check — lines A-K green, L/O red (expected)
+- git switch main && git merge feature/tests
+- git push origin main
+
+### Current state
+- Branch: main, pushed to origin
+- M4 complete: deploy-prep + tests merged into main
+- Check: 45 passed, 8 failed (M, N, O expected for M5-M6)
+- Postman: 115 requests, 164 tests, 0 failed (lines I, J green)
+
+### Next steps
+1. M5: Create feature/api-docs branch for OpenAPI 3 + Swagger UI (line M)
+2. M5: Add Live API line to README, deploy to Render (line N)
+3. M6: Portfolio docs + 6 diagrams (line O)
