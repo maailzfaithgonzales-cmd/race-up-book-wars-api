@@ -1,113 +1,102 @@
-@startuml
-class User {
-  + user_id: int
-  + school_id: string
-  + full_name: string
-  + email: string
-  + role: string
-  + password_hash: string
-  + total_exp: int
-  + created_at: datetime
-}
+classDiagram
+    class User {
+        + int user_id
+        + string school_id
+        + string full_name
+        + string email
+        + string role
+        + string password_hash
+        + int total_exp
+        + datetime created_at
+    }
+    class QuestionSet {
+        + int set_id
+        + int host_id
+        + string title
+        + string description
+        + string subject
+        + string grade_level
+        + string cover_file
+    }
+    class Question {
+        + int question_id
+        + int set_id
+        + string text
+        + string type
+        + json choices
+        + int correct_index
+        + int time_limit_sec
+        + string difficulty
+    }
+    class GameSession {
+        + int session_id
+        + int host_user_id
+        + int set_id
+        + string status
+        + string join_code
+        + int time_limit_sec
+        + int max_players
+        + int current_position
+        + datetime started_at
+        + datetime ended_at
+        + datetime question_started_at
+    }
+    class Player {
+        + int player_id
+        + int session_id
+        + int user_id
+        + string nickname
+        + int shelf_position
+        + int ranking
+        + json session_output
+        + datetime joined_at
+    }
+    class Answer {
+        + int answer_id
+        + int player_id
+        + int question_id
+        + int choice_index
+        + boolean is_correct
+        + datetime answered_at
+    }
+    class PlayerQuestionProgress {
+        + int progress_id
+        + int player_id
+        + int question_id
+        + string status
+        + int attempts
+        + datetime completed_at
+    }
+    class LeaderboardEntry {
+        + int entry_id
+        + int player_id
+        + int score
+        + int rank_position
+        + datetime achieved_at
+    }
+    class BookEffect {
+        + int book_effect_id
+        + string effect_type
+        + int effect_value
+    }
+    class ExpTransaction {
+        + int transaction_id
+        + int user_id
+        + int session_id
+        + int host_user_id
+        + int exp_amount
+        + datetime awarded_at
+    }
 
-class QuestionSet {
-  + set_id: int
-  + host_id: int
-  + title: string
-  + description: string
-  + subject: string
-  + grade_level: string
-  + cover_file: string
-}
-
-class Question {
-  + question_id: int
-  + set_id: int
-  + text: string
-  + type: string
-  + choices: json
-  + correct_index: int
-  + time_limit_sec: int
-  + difficulty: string
-}
-
-class GameSession {
-  + session_id: int
-  + host_user_id: int
-  + set_id: int
-  + status: string
-  + join_code: string
-  + time_limit_sec: int
-  + max_players: int
-  + current_position: int
-  + started_at: datetime
-  + ended_at: datetime
-  + question_started_at: datetime
-}
-
-class Player {
-  + player_id: int
-  + session_id: int
-  + user_id: int
-  + nickname: string
-  + shelf_position: int
-  + ranking: int
-  + session_output: json
-  + joined_at: datetime
-}
-
-class Answer {
-  + answer_id: int
-  + player_id: int
-  + question_id: int
-  + choice_index: int
-  + is_correct: boolean
-  + answered_at: datetime
-}
-
-class PlayerQuestionProgress {
-  + progress_id: int
-  + player_id: int
-  + question_id: int
-  + status: string
-  + attempts: int
-  + completed_at: datetime
-}
-
-class LeaderboardEntry {
-  + entry_id: int
-  + player_id: int
-  + score: int
-  + rank_position: int
-  + achieved_at: datetime
-}
-
-class BookEffect {
-  + book_effect_id: int
-  + effect_type: string
-  + effect_value: int
-}
-
-class ExpTransaction {
-  + transaction_id: int
-  + user_id: int
-  + session_id: int
-  + host_user_id: int
-  + exp_amount: int
-  + awarded_at: datetime
-}
-
-User "1" -- "0..*" QuestionSet : hosts
-User "1" -- "0..*" Player : has seat
-QuestionSet "1" -- "0..*" Question : contains
-QuestionSet "1" -- "0..*" GameSession : used in
-GameSession "1" -- "0..*" Player : has seats
-Player "1" -- "0..*" Answer : submits
-Player "1" -- "0..*" PlayerQuestionProgress : tracks
-Question "1" -- "0..*" Answer : receives
-Question "1" -- "0..*" PlayerQuestionProgress : tracks
-Player "1" -- "0..*" LeaderboardEntry : appears in
-Player "1" -- "0..*" ExpTransaction : receives
-GameSession "1" -- "0..*" ExpTransaction : funds
-
-@enduml
+    User "1" -- "0..*" QuestionSet : hosts
+    User "1" -- "0..*" Player : has seat
+    QuestionSet "1" -- "0..*" Question : contains
+    QuestionSet "1" -- "0..*" GameSession : used in
+    GameSession "1" -- "0..*" Player : has seats
+    Player "1" -- "0..*" Answer : submits
+    Player "1" -- "0..*" PlayerQuestionProgress : tracks
+    Question "1" -- "0..*" Answer : receives
+    Question "1" -- "0..*" PlayerQuestionProgress : tracks
+    Player "1" -- "0..*" LeaderboardEntry : appears in
+    Player "1" -- "0..*" ExpTransaction : receives
+    GameSession "1" -- "0..*" ExpTransaction : funds

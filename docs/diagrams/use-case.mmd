@@ -1,29 +1,31 @@
-@startuml
-left to right direction
-actor Player
-actor Host
-actor Admin
-actor "Library Game Hub" as Hub
+flowchart LR
+    subgraph "Race up: Book Wars API"
+        Player((Player))
+        Host((Host))
+        Admin((Admin))
+        Hub((Library Game Hub))
 
-rectangle "Race up: Book Wars API" {
-  Player --> (Register account)
-  Player --> (Log in)
-  Player --> (Join game with code)
-  Player --> (Rejoin existing seat)
-  Player --> (Answer current question)
-  Player --> (View leaderboard)
-  
-  Host --> (Create question set)
-  Host --> (Add questions to set)
-  Host --> (Upload cover image)
-  Host --> (Create game session)
-  Host --> (Start game)
-  Host --> (End game)
-  
-  Admin --> (List all accounts)
-  Admin --> (Change account role)
-  
-  Hub --> (Read finished games via /results with X-Hub-Key)
-}
+        Player --> Register[Register account]
+        Player --> Login[Log in]
+        Player --> Join[Join game with code]
+        Player --> Rejoin[Rejoin existing seat]
+        Player --> Answer[Answer current question]
+        Player --> Leaderboard[View leaderboard]
 
-@enduml
+        Host --> CreateSet[Create question set]
+        Host --> AddQuestion[Add questions to set]
+        Host --> UploadCover[Upload cover image]
+        Host --> CreateSession[Create game session]
+        Host --> StartGame[Start game]
+        Host --> EndGame[End game]
+
+        Admin --> ListUsers[List all accounts]
+        Admin --> ChangeRole[Change account role]
+
+        Hub --> Results[Read finished games via /results with X-Hub-Key]
+    end
+
+    style Player fill:#e1f5fe,stroke:#01579b
+    style Host fill:#fff3e0,stroke:#e65100
+    style Admin fill:#f3e5f5,stroke:#4a148c
+    style Hub fill:#e8f5e9,stroke:#1b5e20

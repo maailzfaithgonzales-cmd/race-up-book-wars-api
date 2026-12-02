@@ -1,42 +1,38 @@
-@startuml
-autonumber
+sequenceDiagram
+    participant P as Player
+    participant H as Host
+    participant A as API Server
+    participant D as PostgreSQL
+    participant C as JWT Secret
 
-actor Player
-actor Host
-participant API as "API Server"
-participant DB as "PostgreSQL"
-participant Cache as "JWT Secret"
+    P->>A: POST /auth/register
+    A->>D: INSERT user (role=PLAYER)
+    D-->>A: created user
+    A-->>P: 201 {user}
 
-Player -> API: POST /auth/register (school_id, password)
-API -> DB: INSERT user (role=PLAYER)
-DB --> API: created user
-API --> Player: 201 {user}
+    P->>A: POST /auth/login
+    A->>D: SELECT user WITH password_hash
+    A->>C: verify bcrypt hash
+    A-->>P: 200 {token}
 
-Player -> API: POST /auth/login (school_id, password)
-API -> DB: SELECT user WITH password_hash
-API -> Cache: verify bcrypt hash
-API --> Player: 200 {token}
+    P->>A: POST /sessions/:code/players
+    A->>D: CHECK seat exists for user_id in session
+    A->>D: INSERT player OR return existing seat
+    A-->>P: 201/200 {player, rejoined}
 
-Player -> API: POST /sessions/:code/players (nickname)
-API -> DB: CHECK seat exists for user_id in session
-API -> DB: INSERT player OR return existing seat
-API --> Player: 201/200 {player, rejoined}
+    H->>A: PATCH /sessions/:code (status=PLAYING)
+    A->>D: UPDATE session status, started_at, current_position=1, question_started_at=now
+    A-->>H: 200 {session}
 
-Host -> API: PATCH /sessions/:code (status=PLAYING)
-API -> DB: UPDATE session status, started_at, current_position=1, question_started_at=now
-API --> Host: 200 {session}
+    P->>A: GET /sessions/:code/question
+    A->>D: SELECT question at current_position
+    A-->>P: 200 {question, choices}
 
-Player -> API: GET /sessions/:code/question
-API -> DB: SELECT question at current_position
-API --> Player: 200 {question, choices}
+    P->>A: POST /sessions/:code/answers (question_id, choice_id)
+    A->>D: CHECK game is PLAYING, caller seated, question is current
+    A->>D: INSERT answer, increment shelf_position, update progress
+    A-->>P: 200 {points_earned, score}
 
-Player -> API: POST /sessions/:code/answers (question_id, choice_id)
-API -> DB: CHECK game is PLAYING, caller seated, question is current
-API -> DB: INSERT answer, increment shelf_position, update progress
-API --> Player: 200 {points_earned, score}
-
-Host -> API: PATCH /sessions/:code (status=ENDED)
-API -> DB: UPDATE session status, ended_at
-API --> Host: 200 {session}
-
-@enduml
+    H->>A: PATCH /sessions/:code (status=ENDED)
+    A->>D: UPDATE session status, ended_at
+    A-->>H: 200 {session}

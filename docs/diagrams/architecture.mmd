@@ -1,53 +1,39 @@
-@startuml
-title System Architecture
+flowchart TB
+    subgraph Client["Client"]
+        Browser[Browser]
+        MobileApp[Mobile App]
+    end
 
-package "Client" {
-  rectangle Browser
-  rectangle MobileApp
-}
+    subgraph Render["Render Platform"]
+        WebService["Web Service"]
+        Database[(PostgreSQL)]
+    end
 
-package "Render Platform" {
-  rectangle "Web Service" as web_service
-  rectangle "PostgreSQL" as database
-}
+    subgraph API["API Server (Express 5)"]
+        Middleware[Middleware]
+        Routes[Routes]
+        Controllers[Controllers]
+        Services[Services]
+        Repositories[Repositories]
+        Models[Models]
+    end
 
-package "API Server (Express 5)" {
-  rectangle "Middleware" as middleware << (M, #FF7700) >>
-  rectangle "Routes" as routes << (R, #77AA00) >>
-  rectangle "Controllers" as controllers << (C, #0077AA) >>
-  rectangle "Services" as services << (S, #AA7700) >>
-  rectangle "Repositories" as repositories << (R, #7700AA) >>
-  rectangle "Models" as models << (M, #AA0077) >>
-}
+    Browser --> WebService
+    MobileApp --> WebService
 
-Browser --> web_service : HTTP/JSON
-MobileApp --> web_service : HTTP/JSON
+    WebService --> Middleware
+    Middleware --> Routes
+    Routes --> Controllers
+    Controllers --> Services
+    Services --> Repositories
+    Repositories --> Models
+    Models --> Database
 
-web_service --> middleware : CORS, helmet, morgan, JSON
-middleware --> routes : URL matching
-routes --> controllers : guard, validate, call
-controllers --> services : business rules
-services --> repositories : Sequelize queries
-repositories --> models : table definitions
-models --> database : SQL queries
+    WebService -.-> Database
 
-web_service --> database : Sequelize connection pool
-
-note right of middleware
-  CORS allow-list from
-  CORS_ORIGINS env var
-end note
-
-note right of routes
-  Hub endpoints before
-  currentUser middleware
-end note
-
-note right of services
-  Server decides time
-  and score. Client only
-  sends question_id and
-  choice_id.
-end note
-
-@enduml
+    style Middleware fill:#FF7700,stroke:#333
+    style Routes fill:#77AA00,stroke:#333
+    style Controllers fill:#0077AA,stroke:#333
+    style Services fill:#AA7700,stroke:#333
+    style Repositories fill:#7700AA,stroke:#333
+    style Models fill:#AA0077,stroke:#333

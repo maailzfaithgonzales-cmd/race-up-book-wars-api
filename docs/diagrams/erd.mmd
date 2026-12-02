@@ -1,125 +1,111 @@
-@startuml
-title Entity Relationship Diagram
+erDiagram
+    users ||--o{ question_sets : hosts
+    users ||--o{ players : "has seat"
+    question_sets ||--o{ questions : contains
+    question_sets ||--o{ game_sessions : "used in"
+    game_sessions ||--o{ players : "has seats"
+    players ||--o{ answers : submits
+    players ||--o{ player_question_progress : tracks
+    players ||--o{ leaderboard : "appears in"
+    players ||--o{ exp_transactions : receives
+    questions ||--o{ answers : receives
+    questions ||--o{ player_question_progress : tracks
+    game_sessions ||--o{ exp_transactions : funds
 
-entity "users" as users {
-  * user_id: int
-  --
-  school_id: string
-  full_name: string
-  email: string
-  role: string
-  password_hash: string
-  total_exp: int
-  created_at: datetime
-}
+    users {
+        int user_id PK
+        string school_id
+        string full_name
+        string email
+        string role
+        string password_hash
+        int total_exp
+        datetime created_at
+    }
 
-entity "question_sets" as question_sets {
-  * set_id: int
-  --
-  host_id: int
-  title: string
-  description: string
-  subject: string
-  grade_level: string
-  cover_file: string
-}
+    question_sets {
+        int set_id PK
+        int host_id
+        string title
+        string description
+        string subject
+        string grade_level
+        string cover_file
+    }
 
-entity "questions" as questions {
-  * question_id: int
-  --
-  set_id: int
-  text: string
-  type: string
-  choices: json
-  correct_index: int
-  time_limit_sec: int
-  difficulty: string
-}
+    questions {
+        int question_id PK
+        int set_id
+        string text
+        string type
+        json choices
+        int correct_index
+        int time_limit_sec
+        string difficulty
+    }
 
-entity "game_sessions" as game_sessions {
-  * session_id: int
-  --
-  host_user_id: int
-  set_id: int
-  status: string
-  join_code: string
-  time_limit_sec: int
-  max_players: int
-  current_position: int
-  started_at: datetime
-  ended_at: datetime
-  question_started_at: datetime
-}
+    game_sessions {
+        int session_id PK
+        int host_user_id
+        int set_id
+        string status
+        string join_code
+        int time_limit_sec
+        int max_players
+        int current_position
+        datetime started_at
+        datetime ended_at
+        datetime question_started_at
+    }
 
-entity "players" as players {
-  * player_id: int
-  --
-  session_id: int
-  user_id: int
-  nickname: string
-  shelf_position: int
-  ranking: int
-  session_output: json
-  joined_at: datetime
-}
+    players {
+        int player_id PK
+        int session_id
+        int user_id
+        string nickname
+        int shelf_position
+        int ranking
+        json session_output
+        datetime joined_at
+    }
 
-entity "answers" as answers {
-  * answer_id: int
-  --
-  player_id: int
-  question_id: int
-  choice_index: int
-  is_correct: boolean
-  answered_at: datetime
-}
+    answers {
+        int answer_id PK
+        int player_id
+        int question_id
+        int choice_index
+        boolean is_correct
+        datetime answered_at
+    }
 
-entity "player_question_progress" as pqp {
-  * progress_id: int
-  --
-  player_id: int
-  question_id: int
-  status: string
-  attempts: int
-  completed_at: datetime
-}
+    player_question_progress {
+        int progress_id PK
+        int player_id
+        int question_id
+        string status
+        int attempts
+        datetime completed_at
+    }
 
-entity "leaderboard" as leaderboard {
-  * entry_id: int
-  --
-  player_id: int
-  score: int
-  rank_position: int
-  achieved_at: datetime
-}
+    leaderboard {
+        int entry_id PK
+        int player_id
+        int score
+        int rank_position
+        datetime achieved_at
+    }
 
-entity "book_effects" as book_effects {
-  * book_effect_id: int
-  --
-  effect_type: string
-  effect_value: int
-}
+    book_effects {
+        int book_effect_id PK
+        string effect_type
+        int effect_value
+    }
 
-entity "exp_transactions" as exp_transactions {
-  * transaction_id: int
-  --
-  user_id: int
-  session_id: int
-  host_user_id: int
-  exp_amount: int
-  awarded_at: datetime
-}
-
-users ||--o{ question_sets : hosts
-users ||--o{ players : has seat
-question_sets ||--o{ questions : contains
-question_sets ||--o{ game_sessions : used in
-game_sessions ||--o{ players : has seats
-players ||--o{ answers : submits
-players ||--o{ player_question_progress : tracks
-players ||--o{ leaderboard : appears in
-players ||--o{ exp_transactions : receives
-questions ||--o{ answers : receives
-questions ||--o{ player_question_progress : tracks
-game_sessions ||--o{ exp_transactions : funds
-
-@enduml
+    exp_transactions {
+        int transaction_id PK
+        int user_id
+        int session_id
+        int host_user_id
+        int exp_amount
+        datetime awarded_at
+    }
