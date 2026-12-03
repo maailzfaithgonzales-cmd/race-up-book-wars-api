@@ -15,7 +15,7 @@ function makeSettings() {
   if (env.useDatabaseUrl) {
     return {
       ...base,
-      database: env.databaseUrl,
+      url: env.databaseUrl,
       dialectOptions: env.dbSsl ? { ssl: { rejectUnauthorized: false } } : {},
     };
   }
