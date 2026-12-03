@@ -70,5 +70,15 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 - AI tools used: Claude, as a guide. Gave me code for mounting docs.routes before currentUser, rewriting src/docs/openapi.yaml with 26 documented operations across Hub Contract, Accounts, Users, Question Sets, Sessions, and Gameplay tags, adding schemas for User, GameSession, Player, QuestionSet, Question, Answer, ResultGame, Meta, and Error, and activating tests/api/docs.api.test.js. Also helped fix YAML quoting errors when example values with colons crashed the parser. I ran and tested everything myself, and made all the commits.
 
 ## M6 · The SE1 portfolio and the release
+- Dates worked: Dec 2, 2026 · Time spent: 2 hours
+- Goal: Create SE1 portfolio documentation (technical spec, data dictionary, API reference, user guide, SE2 handoff), CHANGELOG, and 6 diagrams consistent with the code.
+- What I built: docs/technical-spec.md (7 sections), docs/data-dictionary.md (11 tables), docs/api-reference.md (26 operations), docs/user-guide.md (4 roles + errors), docs/se2-handoff.md (connection, screens, limits, backlog), CHANGELOG.md (all versions), README Live API line, 6 diagram PNGs (use-case, class, sequence, activity, erd, architecture), Mermaid source files, package.json docs scripts.
+- Evidence: https://github.com/maailzfaithgonzales-cmd/race-up-book-wars-api/pull/8 · 4e67621, fOf613b, 22bd198, clae8cf
+- Problem I hit: Mermaid CLI rejected PlantUML syntax (@startuml/@enduml) — had to rewrite all 6 diagrams in Mermaid syntax (flowchart, classDiagram, sequenceDiagram, erDiagram).
+- How I solved it: Rewrote each diagram file using correct Mermaid keywords, then converted all 6 .mmd files to .png using mmdc CLI.
+- Decision I made and why: Diagrams reflect the actual built system (migrations, code, endpoints), not the Week 6 design, as required by the guideline. Mermaid source files kept alongside PNGs for future editing.
+- Changes to my design set: Added 6 new docs files, CHANGELOG, README Live API line, 6 diagram PNGs, package.json docs scripts.
+- What I would explain to a classmate: The SE1 portfolio describes the system as built, not as planned. Every document must match the actual code — diagrams show the real tables, routes, and services, and the data dictionary is generated from the live database so it stays accurate.
+- AI tools used: Claude, as a guide. Gave me code for all 6 portfolio documents (technical spec, data dictionary, API reference, user guide, SE2 handoff, CHANGELOG, README Live API line), rewrote Mermaid diagram syntax after PlantUML failed, and generated all 6 PNG files via mmdc CLI. I ran and tested everything myself, and made all the commits.
 
 ## M7 · The Test Report
