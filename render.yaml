@@ -32,7 +32,7 @@ services:
         sync: false
 
 databases:
-  - name: Crace-up-book-wars-maailzfaithgonzales-cmd-db
+  - name: race-up-book-wars-maailzfaithgonzales-cmd-db
     plan: free
     region: singapore
     databaseName: race_up_book_wars
