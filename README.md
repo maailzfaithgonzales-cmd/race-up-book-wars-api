@@ -6,7 +6,7 @@ CS 313 Software Engineering 1, A.Y. 2026-2027.
 - Developer: Ma. Ailz Faith B. Gonzales (maailzfaithgonzales-cmd), BSCS 3-2
 - Group and game concept: Team 9
 
-Live API: https://your-app.onrender.com/api/v1  (deploy on Render after M5)
+Live API: https://race-up-book-wars-maailzfaithgonzales-cmd.onrender.com/api/v1
 
 This is my own build of my group's game concept. Every commit in this repository was made by me, with Git, on my own computer or in my own Codespace.
 
