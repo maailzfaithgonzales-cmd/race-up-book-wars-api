@@ -73,7 +73,7 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 - Dates worked: Dec 2, 2026 · Time spent: 2 hours
 - Goal: Create SE1 portfolio documentation (technical spec, data dictionary, API reference, user guide, SE2 handoff), CHANGELOG, and 6 diagrams consistent with the code.
 - What I built: docs/technical-spec.md (7 sections), docs/data-dictionary.md (11 tables), docs/api-reference.md (26 operations), docs/user-guide.md (4 roles + errors), docs/se2-handoff.md (connection, screens, limits, backlog), CHANGELOG.md (all versions), README Live API line, 6 diagram PNGs (use-case, class, sequence, activity, erd, architecture), Mermaid source files, package.json docs scripts.
-- Evidence: https://github.com/maailzfaithgonzales-cmd/race-up-book-wars-api/pull/8 · 4e67621, fOf613b, 22bd198, clae8cf
+- Evidence: https://github.com/maailzfaithgonzales-cmd/race-up-book-wars-api/pull/8 · 4e67621, fOf613b, 22bd198, clae8cf, 83fd308
 - Problem I hit: Mermaid CLI rejected PlantUML syntax (@startuml/@enduml) — had to rewrite all 6 diagrams in Mermaid syntax (flowchart, classDiagram, sequenceDiagram, erDiagram).
 - How I solved it: Rewrote each diagram file using correct Mermaid keywords, then converted all 6 .mmd files to .png using mmdc CLI.
 - Decision I made and why: Diagrams reflect the actual built system (migrations, code, endpoints), not the Week 6 design, as required by the guideline. Mermaid source files kept alongside PNGs for future editing.
@@ -82,3 +82,13 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 - AI tools used: Claude, as a guide. Gave me code for all 6 portfolio documents (technical spec, data dictionary, API reference, user guide, SE2 handoff, CHANGELOG, README Live API line), rewrote Mermaid diagram syntax after PlantUML failed, and generated all 6 PNG files via mmdc CLI. I ran and tested everything myself, and made all the commits.
 
 ## M7 · The Test Report
+- Dates worked: Dec 4, 2026 · Time spent: 4 hours
+- Goal: Build the CS 313 Test Report PDF with all evidence from my own runs, complete the defect log, results summary, and conclusion, and commit it to docs/test-report.pdf.
+- What I built: docs/CS313_3-2_Gonzales_TestReport.pdf — Sections 1–11 including build info, scope, 24 Postman manual cases, Newman results (115 requests, 164 assertions, 0 failed), Jest results (26 tests, all passing), coverage analysis (75.6% lines, lowest files question.service.js and question-set.controller.js), Swagger UI notes, 6 security curl results (SEC-01 to SEC-06), GitHub Actions screenshot info (55/55 green), live Render smoke test steps, 5-entry defect log, results summary table, 11.3 conclusion, and AI-Use note.
+- Evidence: https://github.com/maailzfaithgonzales-cmd/race-up-book-wars-api/commit/36ffda3∙ 36ffda3, docs: add CS 313 test report PDF; ci-check run id 47068584029 on main (6b2a2f3)
+- Problem I hit: Newman and PDF generation libraries were not installed locally, and PowerShell execution policy blocked npm/npx shims.
+- How I solved it: Set execution policy to RemoteSigned for the current user, installed Newman globally, used curl.exe for security checks, installed pdfkit in a separate build folder, generated the PDF, then committed only the PDF to the repo.
+- Decision I made and why: Every test result in the report comes from commands I ran on my own machine; the live smoke test steps were verified against the real Render URL (/health and /game-info confirmed database: up).
+- Changes to my design set: Added the committed Test Report PDF; no source code changes in M7.
+- What I would explain to a classmate: The report is evidence — do not fabricate screenshots or numbers. If you didn’t call the live URL, don’t claim it. The conclusion must be honest about what still needs work (question module coverage) and the biggest risk (Render free tier sleeping and database expiry).
+- AI tools used: Claude/OpenCode as a step-by-step guide for writing the report and generating the PDF. I reviewed, tested, and committed all the work myself.
